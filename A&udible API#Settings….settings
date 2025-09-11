@@ -24,6 +24,13 @@
       "default": false
     },
     {
+      "type": "bool",
+      "key": "releaseDateInYear",
+      "title": "Use full release date as year",
+      "description": "Enable to use the full release date in the year field.",
+      "default": false
+    },
+    {
       "type": "string",
       "key": "delimiter",
       "title": "Delimiter for multiple values",

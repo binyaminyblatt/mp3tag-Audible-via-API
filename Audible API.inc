@@ -10,7 +10,7 @@
 [Encoding]=url-utf-8
 [MinAppVersionMac]=1.8.6
 [MinAppVersionWin]=3.22
-[Version]=0.6.1
+[Version]=0.6.2
 
 [ParserScriptIndex]=...
 #debug "on" "audible-api-index.txt"
@@ -313,7 +313,11 @@ SayRest
 
 OutputTo "YEAR"
 json_select "release_date"
-SayNChars 4
+IfVar "releaseDateInYear" "true"
+    SayRest
+Else
+    SayNChars 4
+EndIf
 
 OutputTo "RELEASETIME"
 json_select "release_date"
