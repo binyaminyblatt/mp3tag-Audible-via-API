@@ -10,7 +10,7 @@
 [Encoding]=url-utf-8
 [MinAppVersionMac]=1.8.6
 [MinAppVersionWin]=3.22
-[Version]=0.6.2
+[Version]=0.6.3
 
 [ParserScriptAlbum]=...
 #debug "on" "audible-api-album.txt"
@@ -22,16 +22,21 @@ json_select_object "product"
 
 OutputTo "coverurl"
 json_select_object "product_images"
-json_select "1000"
+json_select "2400"
 IfNot ""
     SayRest
 Else
-    json_select "700"
+    json_select "1000"
     IfNot ""
         SayRest
     Else
-        json_select "500"
-        SayRest
+        json_select "700"
+        IfNot ""
+            SayRest
+        Else
+            json_select "500"
+            SayRest
+        EndIf
     EndIf
 EndIf
 json_unselect_object

@@ -1,5 +1,9 @@
 # Changelog — Audible API Tag Source for Mp3tag
 
+
+## 0.6.3 (2025-10-30) @bblatt
+- Added support for 2400x2400 px cover sizes if available.
+
 ## 0.6.2 (2025-09-06) @Florian
 - Added configuration option to use full release date for `YEAR` field.
 

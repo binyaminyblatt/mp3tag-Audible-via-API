@@ -10,7 +10,7 @@
 [Encoding]=url-utf-8
 [MinAppVersionMac]=1.8.6
 [MinAppVersionWin]=3.22
-[Version]=0.6.2
+[Version]=0.6.3
 
 [ParserScriptIndex]=...
 #debug "on" "audible-api-index.txt"
@@ -41,7 +41,7 @@ IfNot "0"
 
         json_select "asin"
         SayRest
-        Say "?response_groups=category_ladders,contributors,media,product_desc,product_attrs,product_extended_attrs,rating,series,product_details&image_sizes=1000,700,500"
+        Say "?response_groups=category_ladders,contributors,media,product_desc,product_attrs,product_extended_attrs,rating,series,product_details&image_sizes=2400,1000,700,500"
         Say "|"
 
         json_select "title"
@@ -99,16 +99,21 @@ json_select_object "product"
 
 OutputTo "coverurl"
 json_select_object "product_images"
-json_select "1000"
+json_select "2400"
 IfNot ""
     SayRest
 Else
-    json_select "700"
+    json_select "1000"
     IfNot ""
         SayRest
     Else
-        json_select "500"
-        SayRest
+        json_select "700"
+        IfNot ""
+            SayRest
+        Else
+            json_select "500"
+            SayRest
+        EndIf
     EndIf
 EndIf
 json_unselect_object
