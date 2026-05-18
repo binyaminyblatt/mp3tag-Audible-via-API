@@ -10,7 +10,7 @@
 [Encoding]=url-utf-8
 [MinAppVersionMac]=1.8.6
 [MinAppVersionWin]=3.22
-[Version]=0.6.3
+[Version]=0.6.4
 
 [ParserScriptIndex]=...
 #debug "on" "audible-api-index.txt"
@@ -80,7 +80,7 @@ IfNot "0"
         Say "|"
 
         json_select "language"
-        SayRest
+        SayFormat "$caps(%_current%)"
 
         SayNewLine
     json_foreach_end
@@ -133,7 +133,7 @@ SayRest
 
 OutputTo "LANGUAGE"
 json_select "language"
-SayRest
+SayFormat "$caps(%_current%)"
 
 OutputTo "COPYRIGHT"
 json_select "copyright"
@@ -155,7 +155,7 @@ EndIf
 
 OutputTo "FORMAT"
 json_select "format_type"
-SayRest
+SayFormat "$caps(%_current%)"
 
 OutputTo "ISBN"
 json_select "isbn"
@@ -224,13 +224,17 @@ IfNot ""
 
     OutputTo "CONTENTGROUP"
     SayOutput "SERIES"
-    Say ", Book #"
-    SayOutput "SERIES-PART"
+    IfOutput "SERIES-PART"
+        Say ", Book #"
+        SayOutput "SERIES-PART"
+    EndIf
 
     OutputTo "ALBUMSORT"
     SayOutput "SERIES"
-    Say " "
-    SayOutput "SERIES-PART"
+    IfOutput "SERIES-PART"
+        Say " "
+        SayOutput "SERIES-PART"
+    EndIf
     Say " - "
     SayOutput "ALBUM"
 Else
@@ -339,7 +343,9 @@ Else
     SayOutput "ALBUMARTIST"
 EndIf
 IfVar "narratorInArtist" "true"
-    Say ", "
+    IfOutput "ARTIST"
+        Say ", "
+    EndIf
     SayOutput "COMPOSER"
 EndIf
 

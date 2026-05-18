@@ -1,6 +1,11 @@
 # Changelog — Audible API Tag Source for Mp3tag
 
 
+## 0.6.4 (2026-05-05) @Florian
+- Changed to use standard capitalization for format and language.
+- Prevent use of empty `SERIES-PART` in `ALBUMSORT` and `CONTENTGROUP`.
+- Prevent `ARTIST` to start with comma if only `NARRATOR` is provided.
+
 ## 0.6.3 (2025-10-30) @bblatt
 - Added support for 2400x2400 px cover sizes if available.
 
